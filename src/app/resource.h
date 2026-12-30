@@ -6,6 +6,7 @@
 #define ID_FILE_SAVE_AS    104
 #define ID_FILE_EXPORT     105
 #define ID_FILE_EXIT       106
+#define ID_FILE_PRINT      107
 
 #define ID_EDIT_UNDO       201
 #define ID_EDIT_REDO       202

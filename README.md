@@ -26,6 +26,7 @@ Open a file with `build\winmd.exe sample.md`, or drag it onto the window.
 - Focus mode, full screen, light and dark themes, adjustable text size
 - Word, character and reading-time counts
 - Find and replace, bold/italic/code shortcuts, HTML export
+- Printing of the formatted document, with page numbers
 - UTF-8 files; line endings preserved; saves do not overwrite until complete
 
 | Key | Action |
@@ -36,6 +37,7 @@ Open a file with `build\winmd.exe sample.md`, or drag it onto the window.
 | F11 | Full screen |
 | Ctrl+D | Dark theme |
 | Ctrl+E | Export HTML |
+| Ctrl+P | Print |
 
 ## Layout
 

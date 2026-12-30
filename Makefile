@@ -10,7 +10,7 @@ LDLIBS   := -lcomdlg32 -lcomctl32 -ldwmapi -luxtheme -lshell32 -lgdi32 -lole32
 
 BUILD := build
 CORE  := $(BUILD)/markdown.o $(BUILD)/stats.o
-APP   := $(BUILD)/main.o $(BUILD)/editor.o $(BUILD)/files.o $(BUILD)/darkmode.o $(BUILD)/winmd.res.o
+APP   := $(BUILD)/main.o $(BUILD)/editor.o $(BUILD)/files.o $(BUILD)/darkmode.o $(BUILD)/printing.o $(BUILD)/winmd.res.o
 
 vpath %.cpp src/core src/app tests
 

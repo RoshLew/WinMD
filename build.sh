@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 host=x86_64-w64-mingw32
 flags="-std=c++17 -O2 -Wall -Wextra -Wpedantic -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00"
 libs="-lcomdlg32 -lcomctl32 -ldwmapi -luxtheme -lshell32 -lgdi32 -lole32"
-app="main editor files darkmode"
+app="main editor files darkmode printing"
 core="markdown stats"
 command=${1:-build}
 

@@ -16,6 +16,7 @@
 #include "darkmode.hpp"
 #include "editor.hpp"
 #include "files.hpp"
+#include "printing.hpp"
 #include "resource.h"
 #include "theme.hpp"
 
@@ -351,6 +352,14 @@ namespace
         if (!files::write(path, md::toHtml(blocks, files::narrow(fileName())), error)) showError(error);
     }
 
+    void printDocument()
+    {
+        const auto blocks = md::parse(files::narrow(editor::text(app.edit)));
+        if (blocks.empty()) { showError(L"There is nothing to print."); return; }
+        std::wstring error;
+        if (!printing::print(app.window, blocks, fileName(), error) && !error.empty()) showError(error);
+    }
+
     // ---- find and replace -----------------------------------------------
 
     void showFind(bool replace)
@@ -439,6 +448,7 @@ namespace
         case ID_FILE_SAVE: save(false); break;
         case ID_FILE_SAVE_AS: save(true); break;
         case ID_FILE_EXPORT: exportHtml(); break;
+        case ID_FILE_PRINT: printDocument(); break;
         case ID_FILE_EXIT: SendMessageW(app.window, WM_CLOSE, 0, 0); break;
         case ID_EDIT_UNDO: SendMessageW(app.edit, EM_UNDO, 0, 0); break;
         case ID_EDIT_REDO: SendMessageW(app.edit, EM_REDO, 0, 0); break;
