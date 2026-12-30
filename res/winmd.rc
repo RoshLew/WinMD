@@ -1,0 +1,72 @@
+#include <windows.h>
+#include "../src/app/resource.h"
+
+IDI_APP ICON "res/winmd.ico"
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S", ID_FILE_SAVE
+        MENUITEM "Save &As...\tCtrl+Shift+S", ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "&Export HTML...\tCtrl+E", ID_FILE_EXPORT
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_FILE_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z", ID_EDIT_UNDO
+        MENUITEM "&Redo\tCtrl+Y", ID_EDIT_REDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM "Select &All\tCtrl+A", ID_EDIT_SELECT_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F", ID_EDIT_FIND
+        MENUITEM "Find &Next\tF3", ID_EDIT_FIND_NEXT
+        MENUITEM "R&eplace...\tCtrl+H", ID_EDIT_REPLACE
+    END
+    POPUP "F&ormat"
+    BEGIN
+        MENUITEM "&Bold\tCtrl+B", ID_FORMAT_BOLD
+        MENUITEM "&Italic\tCtrl+I", ID_FORMAT_ITALIC
+        MENUITEM "Inline &code\tCtrl+K", ID_FORMAT_CODE
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Outline\tF9", ID_VIEW_OUTLINE
+        MENUITEM "&Preview\tF10", ID_VIEW_PREVIEW
+        MENUITEM "&Focus mode\tF8", ID_VIEW_FOCUS
+        MENUITEM "&Dark theme\tCtrl+D", ID_VIEW_DARK
+        MENUITEM "Full &screen\tF11", ID_VIEW_FULLSCREEN
+        MENUITEM SEPARATOR
+        MENUITEM "&Larger text\tCtrl++", ID_VIEW_LARGER
+        MENUITEM "S&maller text\tCtrl+-", ID_VIEW_SMALLER
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "N", ID_FILE_NEW,        VIRTKEY, CONTROL
+    "O", ID_FILE_OPEN,       VIRTKEY, CONTROL
+    "S", ID_FILE_SAVE,       VIRTKEY, CONTROL
+    "S", ID_FILE_SAVE_AS,    VIRTKEY, CONTROL, SHIFT
+    "E", ID_FILE_EXPORT,     VIRTKEY, CONTROL
+    "F", ID_EDIT_FIND,       VIRTKEY, CONTROL
+    "H", ID_EDIT_REPLACE,    VIRTKEY, CONTROL
+    VK_F3, ID_EDIT_FIND_NEXT, VIRTKEY
+    "B", ID_FORMAT_BOLD,     VIRTKEY, CONTROL
+    "I", ID_FORMAT_ITALIC,   VIRTKEY, CONTROL
+    "K", ID_FORMAT_CODE,     VIRTKEY, CONTROL
+    VK_F9,  ID_VIEW_OUTLINE, VIRTKEY
+    VK_F10, ID_VIEW_PREVIEW, VIRTKEY
+    VK_F8,  ID_VIEW_FOCUS,   VIRTKEY
+    "D", ID_VIEW_DARK,       VIRTKEY, CONTROL
+    VK_F11, ID_VIEW_FULLSCREEN, VIRTKEY
+    VK_OEM_PLUS,  ID_VIEW_LARGER,  VIRTKEY, CONTROL
+    VK_OEM_MINUS, ID_VIEW_SMALLER, VIRTKEY, CONTROL
+END
