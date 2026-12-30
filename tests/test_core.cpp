@@ -63,6 +63,8 @@ int main()
     expect("3. a", "<ol start=\"3\">\n<li>a</li>\n</ol>\n");
     expect("- [x] done", "<ul>\n<li><input type=\"checkbox\" disabled checked> done</li>\n</ul>\n");
     expect("|a|b|\n|-|-|\n|1|2|", "<table>\n<tr><th>a</th><th>b</th></tr>\n<tr><td>1</td><td>2</td></tr>\n</table>\n");
+    expect("> |a|\n> |-|\n> |1|", "<blockquote>\n<table>\n<tr><th>a</th></tr>\n<tr><td>1</td></tr>\n</table>\n</blockquote>\n");
+    expect("a | b\n> |-|-|", "<p>a | b</p>\n<blockquote>\n<p>|-|-|</p>\n</blockquote>\n");
 
     const auto blocks = md::parse("# Head\n\nSome **bold** words - here.\n\n```\nnot counted\n```");
     check(blocks.size() == 3 && blocks[1].line == 2, "block source lines");

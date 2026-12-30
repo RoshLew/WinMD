@@ -13,6 +13,7 @@
 
 #include "../core/markdown.hpp"
 #include "../core/stats.hpp"
+#include "darkmode.hpp"
 #include "editor.hpp"
 #include "files.hpp"
 #include "resource.h"
@@ -207,6 +208,8 @@ namespace
     {
         const BOOL dark = app.dark;
         DwmSetWindowAttribute(app.window, 20 /* immersive dark title bar */, &dark, sizeof(dark));
+        darkmode::apply(app.window, app.dark);
+        for (HWND control : { app.edit, app.preview, app.outline }) darkmode::applyScrollBars(control, app.dark);
         if (app.panelBrush) DeleteObject(app.panelBrush);
         app.panelBrush = CreateSolidBrush(theme().panel);
         refresh();
@@ -495,6 +498,8 @@ namespace
             onFindMessage(*reinterpret_cast<const FINDREPLACEW*>(lParam));
             return 0;
         }
+        LRESULT result = 0;
+        if (app.dark && darkmode::menuMessage(window, message, wParam, lParam, theme(), result)) return result;
         switch (message)
         {
         case WM_CREATE:

@@ -4,7 +4,13 @@ A distraction-free Markdown editor for Windows, written in C++17 with the Win32 
 
 ## Build
 
-Needs MSYS2 UCRT64 `g++` and `mingw32-make`, with `ucrt64\bin` on `PATH`.
+With Cygwin (packages `mingw64-x86_64-gcc-g++` and `mingw64-x86_64-binutils`), from a Cygwin terminal:
+
+    ./build.sh            # build/winmd.exe
+    ./build.sh test       # parser and statistics tests
+    ./build.sh run
+
+Or with MSYS2: needs UCRT64 `g++` and `mingw32-make`, with `ucrt64\bin` on `PATH`.
 
     mingw32-make          # build\winmd.exe
     mingw32-make test     # parser and statistics tests

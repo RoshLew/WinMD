@@ -254,6 +254,14 @@ namespace
         return depth;
     }
 
+    // A table starts where the next line, at the same quote depth, is a divider.
+    bool tableFollows(const std::vector<std::string>& lines, std::size_t i, int quote)
+    {
+        if (i + 1 >= lines.size()) return false;
+        std::string next = lines[i + 1];
+        return stripQuote(next) == quote && isTableDivider(next);
+    }
+
     // ---- output helpers -------------------------------------------------
 
     std::string escapeHtml(const std::string& s)
@@ -465,7 +473,7 @@ std::vector<Block> parse(const std::string& source)
             continue;
         }
 
-        if (t.find('|') != std::string::npos && i + 1 < lines.size() && isTableDivider(lines[i + 1]))
+        if (t.find('|') != std::string::npos && tableFollows(lines, i, quote))
         {
             close();
             b.type = BlockType::Table;
