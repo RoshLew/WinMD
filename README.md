@@ -2,7 +2,7 @@
 
 A distraction-free Markdown editor for Windows, written in C++17 with the Win32 API. No third-party libraries.
 
-Download file and run > https://github.com/RoshLew/WinMD/blob/main/winmd.exe
+Download file and run > [https://github.com/RoshLew/WinMD/blob/main/winmd.exe](https://github.com/RoshLew/WinMD/releases/download/Markdown/winmd.exe)
 
 ## Build
 
